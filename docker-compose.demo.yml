@@ -1,0 +1,47 @@
+# The public demo. It adds HTTPS, turns on demo mode and loads fresh sample data every night,
+# so don't use it for a site with real accounts. The README explains how to set it up.
+
+x-small-logs: &small-logs
+  logging:
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  caddy:
+    <<: *small-logs
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - SITE_ADDRESS=${SITE_ADDRESS:?Set SITE_ADDRESS in .env to the address people will open}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+  frontend:
+    <<: *small-logs
+
+  backend:
+    <<: *small-logs
+    environment:
+      - DEMO_MODE=true
+
+  reset:
+    <<: *small-logs
+    extends:
+      file: docker-compose.yml
+      service: backend
+    command: node scripts/reset-nightly.js
+    init: true
+
+  mongo:
+    <<: *small-logs
+
+volumes:
+  caddy-data:

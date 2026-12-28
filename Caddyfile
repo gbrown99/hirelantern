@@ -1,0 +1,17 @@
+# HTTPS for the public demo. Caddy gets the certificate and renews it by itself.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# The jobs are made up, so keep them out of search results.
+		X-Robots-Tag noindex
+		-Server
+		-X-Powered-By
+	}
+
+	reverse_proxy frontend:4000
+}

@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build: ./client
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build: ./server
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongo:27017/hirelantern
+      - JWT_SECRET=${JWT_SECRET:?Create a .env file first, see the README}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  frontend-test:
+    build:
+      context: ./client
+      target: test
+    profiles:
+      - test
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
