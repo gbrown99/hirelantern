@@ -2,7 +2,7 @@
 
 A job board where people can search listings, apply for jobs and post their own. Admins get a dashboard for looking after users, listings and support tickets.
 
-The first version was a team project by four people, and most of it has been rewritten since.
+This is based on a group project that four of us finished in April 2026. Most of it has been rewritten since then. [My part in it](#my-part-in-it) is further down.
 
 ![The job board, with filters on the left and listings on the right](docs/screenshots/job-board.jpg)
 
@@ -39,6 +39,20 @@ Admins can also:
 | Tests | Jest and Supertest for the server, Vitest and React Testing Library for the client, GitHub Actions |
 
 The design started in Figma.
+
+## My part in it
+
+I worked on the website, the API and the Docker setup. These parts of the group project were mostly mine:
+
+- creating an account, on the website and in the API, and being signed in right after
+- profile photos, from uploading them to showing them in the navigation bar
+- editing your own username, email, password, photo and resume
+- the admin tools for editing a listing, making someone an admin, and disabling an account so it can't sign in
+- the server checks that only let admins see or delete users, and only let a listing's owner or an admin edit it
+- running the website in Docker behind nginx
+- most of the website's tests
+
+I also built the first versions of the navigation bar, the profile page, applying for jobs, the page for posting your own jobs, and searching users by name or email. Teammates extended or replaced those later.
 
 ## Run it with Docker
 
